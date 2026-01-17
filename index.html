@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    #clickBox {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: black;
+      padding: 30px 60px;
+      font-size: 32px;
+      cursor: pointer;
+      border-radius: 10px;
+      z-index: 10;
+      user-select: none;
+    }
+
+    #message {
+      position: fixed;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      font-size: 80px;
+      font-weight: bold;
+      display: none;
+      z-index: 5;
+    }
+
+    .finger {
+      position: fixed;
+      top: -50px;
+      font-size: 40px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="clickBox">CLICK</div>
+<div id="message">fuck you</div>
+
+<script>
+  const clickBox = document.getElementById("clickBox");
+  const message = document.getElementById("message");
+
+  clickBox.addEventListener("click", () => {
+    clickBox.style.display = "none";
+    message.style.display = "block";
+
+    setInterval(() => {
+      const finger = document.createElement("div");
+      finger.className = "finger";
+      finger.textContent = "🖕";
+      finger.style.left = Math.random() * 100 + "vw";
+      finger.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+      document.body.appendChild(finger);
+
+      setTimeout(() => {
+        finger.remove();
+      }, 5000);
+    }, 150);
+  });
+</script>
+
+</body>
+</html>
